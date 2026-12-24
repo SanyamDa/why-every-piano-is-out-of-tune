@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why every piano is slightly out of tune on purpose</title>
+  <meta name="description" content="Twelve pure fifths should bring a piano back to the note it started on, and they overshoot. Close a brass ring of fifths yourself, hear what each choice costs, and see who pays.">
+  <meta property="og:title" content="Why every piano is slightly out of tune on purpose">
+  <meta property="og:description" content="A brass ring of twelve fifths that will not close. Narrow the pieces, hear the beats, and find out who pays for the leftover.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0E0E10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E0E10'/%3E%3Cpath d='M16 6a10 10 0 1 1-7 3' fill='none' stroke='%23C2A25B' stroke-width='4'/%3E%3Cpath d='M9 9a10 10 0 0 1 4-2.6' fill='none' stroke='%23A3202A' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the article</a>
+
+  <header class="fallboard">
+    <div class="wrap">
+      <h1>Why every piano is slightly out of tune <em>on&nbsp;purpose</em></h1>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 45.1 THE RING -->
+    <section class="exhibit first wrap" id="ring" aria-labelledby="ring-t">
+      <div class="ring-side">
+        <p class="deck">On a piano, the jump from C up to G is called a fifth. Each piece of this brass ring is one fifth, tuned as smooth as it will go, which is called pure. Twelve of them should bring you back to C, and they miss.</p>
+        <p class="deck">The miss is counted in cents, hundredths of the step from one piano key to the next. Narrow the fifths until the ring closes, then see what it cost you.</p>
+        <p class="hint">The letters are notes: ♯ (sharp) and ♭ (flat) mark the black keys.</p>
+        <div class="placard">
+          <p class="obj">Obj. 45.1</p>
+          <h2 id="ring-t">The ring that will not close</h2>
+          <p class="medium">Twelve fifths in brass, steel pins, red felt</p>
+          <p class="card-key"><span class="swatch" aria-hidden="true"></span>Red felt always measures a miss, in cents. Inside the ring it means that fifth is narrow, and outside that it is wide. The spotlight tightens when nothing is left over.</p>
+        </div>
+      </div>
+
+      <div class="ring-main">
+        <div class="stage stage-ring" id="ring-stage">
+          <div class="light wide"></div><div class="light tight"></div>
+          <canvas id="ring-c" role="img" aria-label="A brass ring made of twelve pieces, one for each fifth, standing on a plinth. The text beside it says whether the ring is closed and how much is left over."></canvas>
+          <p class="ring-read" aria-hidden="true"><span id="rr-n">23.46</span><span id="rr-u">cents left over</span><span id="rr-s">drawn 15 times too large</span></p>
+        </div>
+        <div class="ctl ctl-main">
+          <label for="s-all"><span>Narrow all twelve fifths by</span><output id="o-all" for="s-all">0 cents</output></label>
+          <input type="range" id="s-all" min="0" max="6" step="0.05" value="0">
+        </div>
+        <div class="scale">
+          <button type="button" class="line-btn" id="b-true" aria-pressed="false">Show it at true size</button>
+          <p class="note" id="scale-note">On a ring this size the leftover is really 1 degree wide. It is drawn 15 times larger here, and so is every change you make.</p>
+        </div>
+      </div>
+
+      <div class="bench">
+        <div class="bench-col">
+          <h3>Ways to deal with it</h3>
+          <div class="btns" id="ring-presets">
+            <button type="button" data-p="pure">All twelve pure</button>
+            <button type="button" data-p="pyth">One fifth takes it all</button>
+            <button type="button" data-p="mean">Favour the thirds</button>
+            <button type="button" data-p="even">Share it evenly</button>
+          </div>
+          <dl class="reads">
+            <div><dt>Left over</dt><dd id="r-left"></dd></div>
+            <div><dt>Worst fifth</dt><dd id="r-w5"></dd></div>
+            <div><dt>Worst major third</dt><dd id="r-w3"></dd></div>
+            <div><dt>Average major third</dt><dd id="r-avg"></dd></div>
+          </dl>
+        </div>
+        <div class="bench-col">
+          <h3>One fifth at a time</h3>
+          <div class="stepper">
+            <button type="button" id="b-prev" aria-label="Previous fifth">←</button>
+            <p id="sel-name" aria-live="off">C–G</p>
+            <button type="button" id="b-next" aria-label="Next fifth">→</button>
+          </div>
+          <div class="ctl">
+            <label for="s-one"><span>This fifth</span><output id="o-one" for="s-one">pure</output></label>
+            <input type="range" id="s-one" min="-45" max="25" step="0.1" value="0">
+            <p class="ends" aria-hidden="true"><span>wider</span><span>narrower</span></p>
+          </div>
+          <button type="button" class="line-btn" id="b-dump">Put the whole leftover here</button>
+        </div>
+        <div class="bench-col">
+          <h3>Listen</h3>
+          <div class="btns stack">
+            <button type="button" class="hear" data-snd="ends">The first C and the last C</button>
+            <button type="button" class="hear" data-snd="fifth"><span id="h-fifth">The fifth C–G</span></button>
+            <button type="button" class="hear" id="b-chord" data-snd="chord"><span id="h-chord">Major chord on C</span></button>
+          </div>
+          <p class="hint">A major chord is a note plus its major third and its fifth. Tap a piece of the ring to choose another fifth.</p>
+        </div>
+      </div>
+
+      <figure class="case">
+        <figcaption><h3>What it costs the thirds</h3><p>A major third is the jump from C up to E, four keys along, counting black and white. Each pad shows how far one third misses pure, in cents, named by its lower note.</p></figcaption>
+        <canvas id="thirds-c" role="img" aria-label="Twelve felt pads showing how far each major third is from pure, in cents."></canvas>
+        <p class="mean" id="thirds-mean"></p>
+      </figure>
+      <p class="vh" id="ring-live" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ WHY IT MISSES -->
+    <section class="text wrap" aria-labelledby="t1">
+      <h2 id="t1">Twelve pure steps land just past home</h2>
+      <div class="prose">
+        <p>Two notes sound like higher and lower copies of each other when one vibrates twice as fast. That jump is an <dfn>octave</dfn>, a ratio of 2 to 1, and both notes get the same letter name.</p>
+        <p>The next simplest ratio is 3 to 2. That jump is a <dfn>fifth</dfn>, and on a piano it takes you seven keys up, counting black and white. An interval tuned to its simple ratio is called <dfn>pure</dfn>.</p>
+        <p>Start on the lowest C of a full-size piano and climb by fifths. You touch all twelve note names once, and the twelfth jump lands on the top C. Seven octaves take you to the same key.</p>
+      </div>
+      <figure class="path">
+        <svg id="path-svg" role="img" aria-label="A piano keyboard from the lowest C to the highest C. Twelve arcs above it climb by fifths: C, G, D, A, E, B, F sharp, C sharp, G sharp, E flat, B flat, F, C. Seven arcs below climb by octaves. Both routes end on the top C."></svg>
+        <figcaption>Above: twelve fifths. Below: seven octaves. Same key at the end, but not the same pitch.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Now do the sum. Twelve fifths multiply the pitch by 1.5 twelve times over, which makes 129.75. Seven octaves double it seven times, which makes 128.</p>
+        <p>Musicians measure small gaps like this in <dfn>cents</dfn>: 100 cents from one piano key to the next, 1,200 in an octave. The overshoot is 23.46 cents, about a quarter of the way to the next key. It is called the <dfn>Pythagorean comma</dfn>, and it is the red felt on the ring.</p>
+      </div>
+    </section>
+
+    <!-- ============ 45.2 BEATS -->
+    <section class="text wrap" aria-labelledby="t2">
+      <h2 id="t2">You hear a small miss as a slow throb</h2>
+      <div class="prose">
+        <p>A string never makes just one pitch. It makes a series of them at once, close to 1, 2, 3, 4 times the lowest and so on. Each member of the series is a <dfn>partial</dfn>.</p>
+        <p>In a pure fifth, the lower string’s third partial and the upper string’s second partial are the same pitch, so they blend. Mistune one string and those two partials slide in and out of step. That part of the sound swells and fades, and each swell is a <dfn>beat</dfn>.</p>
+        <p>The beat rate is simply the difference between the two partials. Turn the upper string’s pin and check it.</p>
+      </div>
+    </section>
+
+    <section class="exhibit wrap" id="beats" aria-labelledby="beats-t">
+      <div class="placard side">
+        <p class="obj">Obj. 45.2</p>
+        <h2 id="beats-t">Two strings, one slightly off</h2>
+        <p class="medium">Steel wire, spruce, a tuning lever</p>
+        <p>The spotlight tightens when the pair is pure. The lower string is always A, 220 vibrations a second (220 Hz).</p>
+      </div>
+      <div class="beats-main">
+        <div class="btns seg" role="group" aria-label="Interval between the strings">
+          <button type="button" data-iv="oct" aria-pressed="false">Octave</button>
+          <button type="button" data-iv="fifth" aria-pressed="true">Fifth</button>
+          <button type="button" data-iv="third" aria-pressed="false">Major third</button>
+        </div>
+        <div class="stage stage-str" id="beats-stage"><canvas id="str-c" role="img" aria-label="Two steel strings stretched over a soundboard. A tuning lever sits on the upper string’s pin and turns with the slider."></canvas><div class="shade"></div></div>
+        <div class="ctl">
+          <label for="s-det"><span>Upper string, away from pure</span><output id="o-det" for="s-det"></output></label>
+          <input type="range" id="s-det" min="-30" max="30" step="0.1" value="-2">
+        </div>
+        <div class="btns">
+          <button type="button" class="hear" data-snd="pair">Sound both strings</button>
+          <button type="button" id="b-det-pure">Make it pure</button>
+          <button type="button" id="b-det-et">Tune it like a modern piano</button>
+        </div>
+        <p class="big-read"><strong id="beat-n"></strong> <span id="beat-u"></span></p>
+        <canvas id="meet-c" role="img" aria-label="The partials of each string on one scale, with a magnified window on the two that should meet. The text below gives their frequencies."></canvas>
+        <p class="sum" id="beat-sum"></p>
+        <h3 class="mini">Loudness of that pair over three seconds</h3>
+        <canvas id="beat-c" role="img" aria-label="A band that swells and pinches once per beat."></canvas>
+        <p class="vh" id="beats-live" aria-live="polite"></p>
+        <p class="note">Simplified: tones on this page are synthesised, with eight partials that fade in a tidy pattern. Real strings are messier. Obj. 45.1 to 45.3 use exact whole-number partials. The band shows the matching pair at equal loudness.</p>
+      </div>
+    </section>
+
+    <!-- ============ AHA -->
+    <section class="text wrap" aria-labelledby="t3">
+      <h2 id="t3">You can move the gap. You can’t remove it.</h2>
+      <div class="prose">
+        <p>Could a cleverer stack of fifths close the ring? No. For twelve fifths to equal seven octaves, 3 multiplied by itself twelve times would have to equal 2 multiplied by itself nineteen times. The first is odd and the second is even.</p>
+        <p>So somebody has to pay. A <dfn>temperament</dfn> is a plan for who. Shave 1.955 cents off every fifth and the ring closes, with the pain shared twelve ways. That plan is <dfn>equal temperament</dfn>, and it is the one modern pianos aim for.</p>
+        <p>A fifth that narrow is easy to live with. In the strings above it beats 0.74 times a second. The larger bill goes to the <dfn>major third</dfn>, whose pure ratio is 5 to 4.</p>
+        <p>Four fifths up from C, less two octaves, also lands on E. Use pure fifths and that E is 21.51 cents too high. Use equal-tempered ones and it is still 13.69 cents too high, which on the strings above beats 8.73 times a second.</p>
+        <p>Now go back to the ring and try to do better. Close it any way you like and watch the average major third. It is 13.69 every time.</p>
+        <p>Here is why. Every fifth is part of four different thirds, so whatever you shave off the fifths in total, the thirds feel four times over. The total to shave is fixed by the comma. You choose who pays, and never how much.</p>
+        <p><a class="back" href="#ring">Back to the ring</a></p>
+      </div>
+    </section>
+
+    <!-- ============ 45.3 TUNINGS -->
+    <section class="text wrap" aria-labelledby="t4">
+      <h2 id="t4">Older tunings played favourites</h2>
+      <div class="prose">
+        <p>One plan keeps eleven fifths pure and dumps the whole comma on the twelfth. It is known as <dfn>Pythagorean tuning</dfn>.</p>
+        <p>Meantone tunings were popular in the 1400s and 1500s. The version here, <dfn>quarter-comma meantone</dfn>, narrows eleven fifths by 5.38 cents, just enough for four of them to make a pure third. That overpays, so the twelfth fifth comes out 35.68 cents too wide. People said it howled, and called it the <dfn>wolf</dfn>.</p>
+        <p>The comma in that name is a different one: it is the 21.51 cents by which four pure fifths overshoot a pure third. A quarter of it is 5.38.</p>
+        <p>Choose a starting note on the keyboard, then hear its chord in each tuning.</p>
+      </div>
+    </section>
+
+    <section class="exhibit wrap" id="chords" aria-labelledby="chords-t">
+      <div class="placard side">
+        <p class="obj">Obj. 45.3</p>
+        <h2 id="chords-t">One chord, three tunings</h2>
+        <p class="medium">Ivory, ebony, red felt</p>
+        <p>A major chord is a note (its root) plus its major third and its fifth. In both older tunings the odd fifth out is G♯–E♭, a common place to hide it.</p>
+      </div>
+      <div class="chords-main">
+        <div class="kb-wrap"><div class="kb" id="kb" role="group" aria-label="Choose the chord’s lowest note"></div></div>
+        <div class="btns chord-nav">
+          <button type="button" id="b-down5">Down a fifth</button>
+          <button type="button" id="b-up5">Up a fifth</button>
+          <button type="button" class="hear" data-snd="c-pure">Hear it pure</button>
+        </div>
+        <p class="big-read small" id="chord-name"></p>
+        <ul class="chord-sum" id="chord-sum"></ul>
+        <div id="tunings"></div>
+        <p class="note">All three tunings are set outward from the same C. The row marked “All twelve major thirds” has your chord’s third lit. The keyboard shows one octave, so some chord notes appear below their root.</p>
+        <p class="vh" id="chords-live" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="text wrap cont" aria-labelledby="t4b">
+      <h2 class="vh" id="t4b">What the three tunings show</h2>
+      <div class="prose">
+        <p>Start on C and keep pressing “Up a fifth”. In meantone the thirds stay pure through E. At B the third is suddenly 41.06 cents wide, and at G♯ the chord gets the wolf as well.</p>
+        <p>In equal temperament nothing changes as you walk. No chord howls, and no major chord is pure. That is the bargain: you can start a tune on any note, and every major chord is a little off.</p>
+      </div>
+    </section>
+
+    <!-- ============ 45.4 STIFFNESS -->
+    <section class="text wrap" aria-labelledby="t5">
+      <h2 id="t5">The second reason is in the steel</h2>
+      <div class="prose">
+        <p>Everything so far is arithmetic. It would be just as true of an organ or a synthesiser. Pianos also have a separate reason, and it comes from the strings.</p>
+        <p>An ideal string bends freely. Piano wire is steel, and it resists bending, so it behaves a little like a thin rod.</p>
+      </div>
+    </section>
+
+    <section class="exhibit wrap" id="steel" aria-labelledby="steel-t">
+      <div class="placard side">
+        <p class="obj">Obj. 45.4</p>
+        <h2 id="steel-t">A string that is partly a rod</h2>
+        <p class="medium">Hammer, wool felt, steel wire</p>
+        <p>What stiffness does to the partials of a middle C string.</p>
+      </div>
+      <div class="steel-main">
+        <svg id="hammer" viewBox="0 0 800 236" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A piano hammer, a wooden core wrapped in pale felt, under a steel string. The string is drawn far too thick, and its cut end shows that it is a solid rod.">
+          <defs>
+            <linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98F56"/><stop offset=".45" stop-color="#8D5A2C"/><stop offset="1" stop-color="#3B2210"/></linearGradient>
+            <radialGradient id="hf" cx=".4" cy=".14" r=".95"><stop offset="0" stop-color="#FFFBF0"/><stop offset=".4" stop-color="#DDD2BD"/><stop offset=".78" stop-color="#8E8371"/><stop offset="1" stop-color="#3F392F"/></radialGradient>
+            <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B8E91"/><stop offset=".22" stop-color="#FFF"/><stop offset=".5" stop-color="#A6AAAD"/><stop offset=".85" stop-color="#33363A"/><stop offset="1" stop-color="#5E6266"/></linearGradient>
+            <radialGradient id="hc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#F4F4F2"/><stop offset=".6" stop-color="#A2A6A9"/><stop offset="1" stop-color="#55595D"/></radialGradient>
+            <linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A468"/><stop offset=".5" stop-color="#9A6532"/><stop offset="1" stop-color="#4A2B12"/></linearGradient>
+            <linearGradient id="hx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/></linearGradient>
+            <mask id="hm"><rect width="800" height="236" fill="url(#hx)"/></mask>
+            <radialGradient id="hl"><stop offset="0" stop-color="#FFE7BC" stop-opacity=".3"/><stop offset=".55" stop-color="#FFE7BC" stop-opacity=".12"/><stop offset="1" stop-color="#FFE7BC" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="400" cy="118" rx="400" ry="118" fill="url(#hl)"/>
+          <g mask="url(#hm)"><rect x="0" y="50" width="536" height="8" fill="#000" opacity=".45"/><rect x="0" y="24" width="540" height="20" fill="url(#hs)"/></g>
+          <ellipse cx="540" cy="34" rx="5" ry="10" fill="url(#hc)" stroke="#2A2D30" stroke-width=".8"/>
+          <path d="M318 188 L0 200 L0 212 L318 203Z" fill="url(#hk)" mask="url(#hm)"/>
+          <path d="M306 116 Q320 98 334 116 L340 226 Q320 233 300 226Z" fill="url(#hw)"/>
+          <path d="M320 52 C352 52 372 80 369 113 C366 141 352 160 337 173 L333 126 Q320 106 307 126 L303 173 C288 160 274 141 271 113 C268 80 288 52 320 52Z" fill="url(#hf)"/>
+          <path d="M320 65 C341 66 355 87 353 113 C351 131 344 143 336 152 M320 78 C334 80 343 93 342 112 C341 122 338 129 335 135 M320 65 C299 66 285 87 287 113 C289 131 296 143 304 152 M320 78 C306 80 297 93 298 112 C299 122 302 129 305 135" fill="none" stroke="#6D614E" stroke-opacity=".45"/>
+          <text x="566" y="39">Solid steel, drawn very thick</text>
+          <text x="392" y="120">Felt over a wooden core</text>
+        </svg>
+        <p class="cap phone-cap">The wire is drawn far too thick.</p>
+        <div class="quiz" id="quiz">
+          <h3 id="quiz-q">Your turn to tune an octave. You adjust the C above middle C by ear, until its lowest partial stops beating against middle C’s second partial. Where does it end up?</h3>
+          <div class="btns" role="group" aria-labelledby="quiz-q">
+            <button type="button" data-g="low" aria-pressed="false">A little below double</button>
+            <button type="button" data-g="same" aria-pressed="false">At double, on the dot</button>
+            <button type="button" data-g="high" aria-pressed="false">A little above double</button>
+          </div>
+          <p class="skipq"><button type="button" class="line-btn" data-g="skip" aria-pressed="false">I’d rather just see</button></p>
+          <p class="verdict" id="quiz-v" tabindex="-1" hidden></p>
+        </div>
+
+        <div id="lab" hidden>
+          <p>The other partials miss too. They all come out sharper than 2, 3 and 4 times the lowest, and the higher the partial, the bigger the miss.</p>
+          <div class="partials">
+            <canvas id="part-c" role="img" aria-label="Felt pads for partials 1 to 12 of a middle C string, growing from 0 to 41.9 cents sharp."></canvas>
+            <p class="cap">Partial number, and how many cents sharp of a whole multiple it is</p>
+          </div>
+          <h3>Now try to please every pair at once</h3>
+          <div class="ctl">
+            <label for="s-str"><span>Lower string</span><output id="o-str" for="s-str"></output></label>
+            <input type="range" id="s-str" min="0" max="24" step="1" value="0">
+          </div>
+          <div class="ctl">
+            <label for="s-up"><span>Upper string, above double</span><output id="o-up" for="s-up"></output></label>
+            <input type="range" id="s-up" min="0" max="30" step="0.1" value="0">
+          </div>
+          <div class="btns">
+            <button type="button" data-m="0">Double exactly</button>
+            <button type="button" data-m="1">Match 2 with 1</button>
+            <button type="button" data-m="2">Match 4 with 2</button>
+            <button type="button" data-m="3">Match 6 with 3</button>
+            <button type="button" class="hear" data-snd="oct">Sound the octave</button>
+          </div>
+          <canvas id="lab-c" role="img" aria-label="Three felt pads: how far apart each pair of partials still is, in cents."></canvas>
+          <p class="cap">How far the lower string’s partial still sits from its partner on the upper string</p>
+          <ul class="pairs" id="pairs"></ul>
+          <p class="vh" id="lab-live" aria-live="polite"></p>
+        </div>
+        <p class="note">Simplified: string stiffness follows a rule published in 1952 from measurements of six pianos. It starts at middle C and doubles every eight keys above that. The bass strings are not modelled here.</p>
+      </div>
+    </section>
+
+    <section class="text wrap cont" id="after-quiz" aria-labelledby="t5b" hidden>
+      <h2 class="vh" id="t5b">Stretched octaves on real pianos</h2>
+      <div class="prose">
+        <p>Each pair of partials asks for a different octave, so there is no single right answer. Tuners settle on a compromise, and it is partly a matter of taste. The result is called a <dfn>stretched</dfn> octave.</p>
+        <p>In 1938 O. L. Railsback reported measurements of pianos taken straight after tuning. The octaves were stretched, most of all near the two ends of the keyboard. A 2015 study started from measured piano tones, worked out which tuning would sound least rough, and arrived at much the same stretch.</p>
+        <p>In this page’s model, matching 2 with 1 for four octaves up from middle C leaves the top C about 31 cents sharp. That is larger than the Pythagorean comma, but the two have nothing to do with each other. A piano that only ever played octaves would still need the stretch.</p>
+      </div>
+    </section>
+
+    <!-- ============ 45.5 REAL PIANOS -->
+    <section class="text wrap" aria-labelledby="t6">
+      <h2 id="t6">Tuners did this by ear, and well</h2>
+      <div class="prose">
+        <p>The traditional method follows the ring. The tuner sets the notes of one octave by fifths and by <dfn>fourths</dfn> (a fifth turned upside down, five keys instead of seven), leaving each a hair off by its beats. Then the rest of the piano is copied outward from there in octaves.</p>
+        <p>In the late 1800s the scholar Alexander Ellis measured the results. He wrote, on the word of A. J. Hipkins of the piano maker Broadwood, that it takes “a quick man three years to learn how to tune a piano well in equal temperament by estimation of ear.”</p>
+      </div>
+    </section>
+
+    <section class="exhibit wrap" id="ellis" aria-labelledby="ellis-t">
+      <div class="placard side">
+        <p class="obj">Obj. 45.5</p>
+        <h2 id="ellis-t">Two grand pianos, tuned by ear</h2>
+        <p class="medium">Broadwood, London. Measured by A. J. Ellis</p>
+        <p>Pads show how far each note misses equal temperament, in cents, counted from C.</p>
+      </div>
+      <div class="ellis-main">
+        <h3>The best of three</h3>
+        <canvas id="ellis-a" role="img" aria-label="Misses in cents from C to the next C: 0, plus 1, minus 1, minus 1, minus 1, 0, minus 2, minus 4, 0, minus 1, minus 1, 0, 0."></canvas>
+        <h3>Another of the three</h3>
+        <canvas id="ellis-b" role="img" aria-label="Misses in cents from C to the next C: 0, minus 1, 0, plus 5, plus 11, minus 3, plus 2, plus 7, plus 5, plus 2, plus 3, plus 2, plus 6."></canvas>
+      </div>
+    </section>
+
+    <section class="text wrap cont" aria-labelledby="t6b">
+      <h2 class="vh" id="t6b">How close the tuners came</h2>
+      <div class="prose">
+        <p>On the best piano no note missed by more than 4 cents. Ellis put 2 cents “on the very boundary of perception by ear.”</p>
+        <h3>Who worked it out?</h3>
+        <p>More than one person. In the late 1500s the Chinese prince Zhu Zaiyu calculated the step between neighbouring notes on an abacus, correct to nine decimals. Around 1600, in the Netherlands, the engineer Simon Stevin worked out the figures too. His treatise stayed unpublished until the 1800s.</p>
+        <p>Knowing the numbers and using them are different things. Ellis reports some Hamburg organs tuned equally long before his time, yet says it became normal practice for English pianos only around 1846. The date depends on where you look.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUESTIONS -->
+    <section class="text wrap" aria-labelledby="t7">
+      <h2 id="t7">Visitors ask</h2>
+      <div class="prose faq">
+        <h3>Could a digital piano be pure everywhere?</h3>
+        <p>Not with twelve fixed notes. The average third is stuck at 13.69 cents however you set them. It could retune itself for every chord, but then the pitch wanders: one common loop of chords, kept pure all the way round, brings you back 21.51 cents lower than you began.</p>
+        <h3>Do violins and choirs have this problem?</h3>
+        <p>Much less. A singer or a violinist can nudge each note as it happens. A keyboard has to fix every pitch before the piece begins.</p>
+        <h3>Did Bach write The Well-Tempered Clavier for equal temperament?</h3>
+        <p>That is disputed. The mathematician Dave Benson calls it “a common misconception” and thinks an uneven tuning that still worked from any starting note is likelier. He also notes there is evidence the other way.</p>
+        <h3>Why stop at twelve notes?</h3>
+        <p>More notes can come closer. Go round with 53 pure fifths instead of twelve and you overshoot 31 octaves by only 3.6 cents. You would also need 53 keys in every octave.</p>
+        <h3>Is beating the whole reason a chord sounds bad?</h3>
+        <p>Probably not. A 2010 study of more than 250 listeners compared several explanations. A taste for partials that fit one harmonic series went along with a taste for consonant chords, and a dislike of beats did not do so consistently.</p>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES -->
+    <section class="sources wrap" id="sources" aria-labelledby="src-t">
+      <h2 id="src-t">Sources</h2>
+      <ol>
+        <li>D. J. Benson, <cite>Music: A Mathematical Offering</cite>, Cambridge University Press. Commas, meantone, equal temperament, the Bach question. <a href="https://homepages.abdn.ac.uk/d.j.benson/pages/html/music.pdf">Author’s free PDF</a></li>
+        <li>H. Helmholtz, <cite>On the Sensations of Tone</cite>, 3rd English edition (1895), with A. J. Ellis’s appendix. Beats, tuning method, the measured pianos (p. 485), adoption in England (pp. 548–549). <a href="https://archive.org/details/onsensationsofto00helmrich">archive.org</a></li>
+        <li>O. L. Railsback, “Scale temperament as applied to piano tuning,” <cite>J. Acoust. Soc. Am.</cite> 9, 274 (1938). <a href="https://doi.org/10.1121/1.1902056">doi:10.1121/1.1902056</a> (abstract read)</li>
+        <li>R. W. Young, “Inharmonicity of plain wire piano strings,” <cite>J. Acoust. Soc. Am.</cite> 24, 267–273 (1952). <a href="https://doi.org/10.1121/1.1906888">doi:10.1121/1.1906888</a> (abstract read). The stiffness rule in Obj. 45.4.</li>
+        <li>H. Fletcher, “Normal vibration frequencies of a stiff piano string,” <cite>J. Acoust. Soc. Am.</cite> 36, 203–209 (1964). <a href="https://doi.org/10.1121/1.1918933">doi:10.1121/1.1918933</a> (abstract read). The formula for stiff-string partials.</li>
+        <li>H. Hinrichsen, “Entropy-based tuning of musical instruments,” <cite>Rev. Bras. Ensino Fís.</cite> 34 (2012). <a href="https://doi.org/10.1590/s1806-11172012000200004">doi:10.1590/s1806-11172012000200004</a>, <a href="https://arxiv.org/abs/1203.5101">arXiv:1203.5101</a>. Stretch and how octaves are matched.</li>
+        <li>N. Giordano, “Explaining the Railsback stretch in terms of the inharmonicity of piano tones and sensory dissonance,” <cite>J. Acoust. Soc. Am.</cite> 138, 2359–2366 (2015). <a href="https://doi.org/10.1121/1.4931439">doi:10.1121/1.4931439</a> (abstract read)</li>
+        <li>J. H. McDermott, A. J. Lehr &amp; A. J. Oxenham, “Individual differences reveal the basis of consonance,” <cite>Current Biology</cite> 20, 1035–1041 (2010). <a href="https://doi.org/10.1016/j.cub.2010.04.019">doi:10.1016/j.cub.2010.04.019</a> (abstract read)</li>
+        <li>G. W. Mulder, “A striving toward equal temperament: Prince Tsai-yu in 1595 at Peking, and Simon Stevin shortly thereafter at Amsterdam,” <cite>J. Acoust. Soc. Am.</cite> 64, S151 (1978). <a href="https://doi.org/10.1121/1.2003911">doi:10.1121/1.2003911</a></li>
+        <li>J. Malina, “Amateur and pioneer: Simon Stevin (ca. 1548–1620) about music theory,” <cite>Bridges 2010</cite>, 311–316. <a href="https://archive.bridgesmathart.org/2010/bridges2010-311.pdf">PDF</a>. Stevin, meantone and the wolf.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Fifty explainers, no. 45. The objects are drawn, not photographed, and every tone is synthesised in your browser. Tuning figures are computed on the page; measurements and history come from the sources above.</p>
+  </footer>
+
+  <div class="soundbar idle" role="region" aria-label="Sound">
+    <button type="button" id="snd-stop" disabled>Stop</button>
+    <canvas id="snd-c" width="150" height="34" role="img" aria-label="Recent loudness of the sound now playing"></canvas>
+    <p id="snd-text">Silent until you press a sound button</p>
+    <label for="snd-vol">Volume</label>
+    <input type="range" id="snd-vol" min="0" max="100" step="5" value="50" aria-valuetext="50 percent">
+  </div>
+
+  <script src="model.js"></script>
+  <script src="audio.js"></script>
+  <script src="draw.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
